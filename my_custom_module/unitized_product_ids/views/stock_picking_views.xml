@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_picking_form_inherit_merchant" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.merchant</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Ensure the computed flags are available in the form -->
+            <xpath expr="//sheet" position="inside">
+                <field name="is_merchant_transfer" invisible="1"/>
+                <field name="is_warehouse_to_salesman_transfer" invisible="1"/>
+                <field name="is_salesman_to_merchant_transfer" invisible="1"/>
+                <field name="is_merchant_to_stock_transfer" invisible="1"/>
+                <field name="is_stock_to_maintenance_transfer" invisible="1"/>
+                <field name="is_return_from_maintenance_transfer" invisible="1"/>
+                <field name="is_maintenance_to_stock_transfer" invisible="1"/>
+                <field name="from_maintenance" invisible="1"/>
+                <field name="allowed_product_ids" invisible="1"/>
+            </xpath>
+
+            <!--
+                Put fields right after Destination Location (on the picking header).
+
+                IMPORTANT:
+                stock.view_picking_form also contains location_dest_id on embedded
+                move/move-line lists. A broad xpath like //field[@name='location_dest_id']
+                would match those as well, and then Odoo would try to inject picking-level
+                fields into a stock.move.line list, causing a view parse error.
+            -->
+            <xpath expr="//field[@name='location_dest_id' and not(ancestor::list) and not(ancestor::tree)]" position="after">
+
+                <!-- Merchant fields -->
+                <field name="merchant_id"
+                       string="Merchant"
+                       invisible="is_merchant_transfer == False"
+                       required="is_merchant_transfer == True"/>
+
+                <field name="merchant_code_text"
+                       string="Merchant ID"
+                       readonly="1"
+                       invisible="is_merchant_transfer == False"/>
+
+                <field name="merchant_name"
+                       string="Merchant Name"
+                       readonly="1"
+                       invisible="is_merchant_transfer == False"/>
+
+                <!-- Maintenance: ONLY for Merchant -> Stock (maintenance intake) -->
+                <field name="maintenance_transfer"
+                       string="Maintenance"
+                       invisible="is_merchant_to_stock_transfer == False"/>
+
+                
+                <field name="malfunction"
+                       string="Malfunction"
+                       invisible="(is_merchant_to_stock_transfer == False or maintenance_transfer == False)"
+                       required="(is_merchant_to_stock_transfer == True and maintenance_transfer == True)"/>
+
+                <!-- Maintenance Company: ONLY for Stock -> Maintenance (step 2) -->
+                <field name="maintenance_company"
+                       string="Maintenance Company"
+                       invisible="is_stock_to_maintenance_transfer == False"
+                       required="is_stock_to_maintenance_transfer == True"/>
+<!-- Status: ONLY when destination is salesperson location -->
+                <field name="transfer_status"
+                       string="Status"
+                       invisible="(is_warehouse_to_salesman_transfer == False and is_return_from_maintenance_transfer == False and is_salesman_to_merchant_transfer == False)"
+                       required="(is_warehouse_to_salesman_transfer == True or is_salesman_to_merchant_transfer == True)"
+                       />
+
+                <field name="from_maintenance"
+                       string="From Maintenance"
+                       readonly="state != 'draft'"
+                       invisible="(is_warehouse_to_salesman_transfer == False and is_salesman_to_merchant_transfer == False)"/>
+
+                <!-- Maintenance Return (Maintenance -> Stock) details -->
+                <field name="maintenance_return"
+                       string="Returned From Maintenance"
+                       invisible="is_maintenance_to_stock_transfer == False"
+                       required="is_maintenance_to_stock_transfer == True"/>
+
+                <field name="maintenance_payment_status"
+                       string="Payment Status"
+                       invisible="is_maintenance_to_stock_transfer == False"
+                       required="is_maintenance_to_stock_transfer == True"/>
+
+                <field name="maintenance_cost"
+                       string="Maintenance Cost"
+                       invisible="is_maintenance_to_stock_transfer == False"/>
+
+                <field name="maintenance_description"
+                       string="Description"
+                       invisible="is_maintenance_to_stock_transfer == False"/>
+
+                <field name="maintenance_device_status"
+                       string="Device Status"
+                       invisible="is_maintenance_to_stock_transfer == False"
+                       required="is_maintenance_to_stock_transfer == True"/>
+
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

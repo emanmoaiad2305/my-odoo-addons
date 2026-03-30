@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Force default Products action to open in List (tree) first and use the unitized list columns view -->
+    <record id="product.product_template_action" model="ir.actions.act_window">
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="unitized_product_ids.product_template_tree_unitized_export"/>
+    </record>
+
+</odoo>

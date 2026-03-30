@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Export favorite template: Category + Product Name + Serial + IMEI1 + IMEI2 -->
+    <record id="export_favorite_product_template_unitized" model="ir.exports">
+        <field name="name">Products: Category + Name + Serial + IMEI1 + IMEI2</field>
+        <field name="resource">product.template</field>
+        <field name="export_fields" eval="[
+            (0, 0, {'name': 'categ_id/name'}),
+            (0, 0, {'name': 'name'}),
+            (0, 0, {'name': 'serial_no'}),
+            (0, 0, {'name': 'imei1'}),
+            (0, 0, {'name': 'imei2'}),
+        ]"/>
+    </record>
+</odoo>

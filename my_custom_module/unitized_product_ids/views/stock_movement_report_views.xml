@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================= -->
+    <!-- Daily Movement Report (View) -->
+    <!-- ============================= -->
+
+    <record id="view_unitized_stock_movement_report_tree" model="ir.ui.view">
+        <field name="name">unitized.stock.movement.report.tree</field>
+        <field name="model">unitized.stock.movement.report</field>
+        <field name="arch" type="xml">
+            <list string="Daily Product Movement" create="0" edit="0" delete="0">
+                <field name="movement_date"/>
+                <field name="created_by"/>
+                <field name="state"/>
+
+                <field name="product_id"/>
+                <field name="product_category_id"/>
+                <field name="serial_no"/>
+                <field name="imei1"/>
+                <field name="imei2"/>
+
+                <field name="location_id"/>
+                <field name="location_dest_id"/>
+
+                <field name="merchant_code_text"/>
+                <field name="merchant_name"/>
+                <field name="transfer_status"/>
+
+                <field name="from_maintenance"/>
+                <field name="maintenance_transfer"/>
+                <field name="maintenance_return"/>
+                <field name="maintenance_device_status"/>
+                <field name="maintenance_cost"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_unitized_stock_movement_report_search" model="ir.ui.view">
+        <field name="name">unitized.stock.movement.report.search</field>
+        <field name="model">unitized.stock.movement.report</field>
+        <field name="arch" type="xml">
+            <search string="Daily Product Movement">
+                <field name="product_id"/>
+                <field name="serial_no"/>
+                <field name="imei1"/>
+                <field name="imei2"/>
+                <field name="location_id"/>
+                <field name="location_dest_id"/>
+                <field name="merchant_id"/>
+                <field name="created_by"/>
+
+                <filter name="from_maintenance" string="From Maintenance" domain="[('from_maintenance','=',True)]"/>
+                <filter name="merchant_transfers" string="Merchant Transfers" domain="[('merchant_id','!=',False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_unitized_stock_movement_report" model="ir.actions.act_window">
+        <field name="name">Daily Product Movement</field>
+        <field name="res_model">unitized.stock.movement.report</field>
+        <field name="view_mode">list</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Daily movement report based on stock transfers.
+            </p>
+        </field>
+    </record>
+
+    
+    <menuitem id="menu_unitized_new_reports"
+              name="New Reports"
+              parent="stock.menu_stock_root"
+              sequence="85"/>
+
+<menuitem id="menu_unitized_stock_movement_report"
+              name="Daily Product Movement"
+              parent="menu_unitized_new_reports"
+              action="action_unitized_stock_movement_report"
+              sequence="90"/>
+
+</odoo>

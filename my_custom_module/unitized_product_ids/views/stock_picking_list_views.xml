@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Internal Transfers LIST: add Transfer Status column -->
+    <record id="view_picking_internal_list_add_transfer_status" model="ir.ui.view">
+        <field name="name">stock.picking.internal.list.add.transfer.status</field>
+        <field name="model">stock.picking</field>
+
+        <!-- This is the list view used by Transfers in Inventory -->
+        <field name="inherit_id" ref="stock.vpicktree"/>
+
+        <field name="arch" type="xml">
+
+            <!-- Insert after the existing built-in Status column -->
+            <xpath expr="//list/field[@name='state']" position="after">
+                <field name="transfer_status" string="Transfer Status" optional="show"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

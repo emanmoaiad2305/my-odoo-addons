@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Basic UI to manage supervisors (independent from hr.employee) -->
+
+    <record id="view_stock_supervisor_tree" model="ir.ui.view">
+        <field name="name">stock.supervisor.tree</field>
+        <field name="model">stock.supervisor</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_stock_supervisor_form" model="ir.ui.view">
+        <field name="name">stock.supervisor.form</field>
+        <field name="model">stock.supervisor</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stock_supervisor" model="ir.actions.act_window">
+        <field name="name">Supervisors</field>
+        <field name="res_model">stock.supervisor</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Put it under Inventory / Configuration for easy access -->
+    <menuitem
+        id="menu_stock_supervisor"
+        name="Supervisors"
+        parent="stock.menu_stock_config_settings"
+        action="action_stock_supervisor"
+        sequence="60"/>
+</odoo>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stock_location_form_inherit_salesman" model="ir.ui.view">
+        <field name="name">stock.location.form.inherit.salesman</field>
+        <field name="model">stock.location</field>
+        <field name="inherit_id" ref="stock.view_location_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='usage']" position="after">
+                <field name="is_salesman_location"/>
+                <field name="supervisor_id" invisible="not is_salesman_location"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_stock_location_search_inherit_salesman" model="ir.ui.view">
+        <field name="name">stock.location.search.inherit.salesman</field>
+        <field name="model">stock.location</field>
+        <field name="inherit_id" ref="stock.view_location_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="is_salesman_location"/>
+                <field name="supervisor_id"/>
+            </xpath>
+            <xpath expr="//group" position="inside">
+                <filter string="Supervisor" name="group_by_supervisor" context="{'group_by': 'supervisor_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

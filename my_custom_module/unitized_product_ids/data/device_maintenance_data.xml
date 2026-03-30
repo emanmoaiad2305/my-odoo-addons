@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Default internal Maintenance location (can be changed/extended by user). -->
+    <record id="location_device_maintenance" model="stock.location">
+        <field name="name">Maintenance</field>
+        <field name="usage">internal</field>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="is_maintenance_location">True</field>
+    </record>
+
+    <!-- Sequence for maintenance records -->
+    <record id="seq_stock_device_maintenance" model="ir.sequence">
+        <field name="name">Device Maintenance</field>
+        <field name="code">stock.device.maintenance</field>
+        <field name="prefix">MTN/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Views -->
+    <record id="view_stock_merchant_list" model="ir.ui.view">
+        <field name="name">stock.merchant.list</field>
+        <field name="model">stock.merchant</field>
+        <field name="arch" type="xml">
+            <list string="Merchants">
+                <!-- Show plain digits (no grouping) -->
+                <field name="merchant_code_text" string="Merchant ID"/>
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="email"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_stock_merchant_form" model="ir.ui.view">
+        <field name="name">stock.merchant.form</field>
+        <field name="model">stock.merchant</field>
+        <field name="arch" type="xml">
+            <form string="Merchant">
+                <sheet>
+                    <group>
+                        <!-- Show/edit plain digits (stored as Integer via inverse) -->
+                        <field name="merchant_code_text" string="Merchant ID"/>
+                        <field name="name"/>
+                        <field name="phone"/>
+                        <field name="email"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action (MUST be before menuitem) -->
+    <record id="action_stock_merchant" model="ir.actions.act_window">
+        <field name="name">Merchants</field>
+        <field name="res_model">stock.merchant</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_stock_merchant"
+              name="Merchants"
+              parent="stock.menu_stock_root"
+              action="unitized_product_ids.action_stock_merchant"
+              sequence="45"/>
+</odoo>

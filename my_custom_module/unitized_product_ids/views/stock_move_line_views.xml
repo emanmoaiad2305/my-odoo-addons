@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_stock_move_line_operation_tree_inherit_maintenance_cost" model="ir.ui.view">
+        <field name="name">stock.move.line.operation.list.inherit.maintenance.cost</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_stock_move_line_operation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="maintenance_cost" string="Maintenance Cost"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

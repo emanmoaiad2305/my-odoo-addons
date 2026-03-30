@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_unitized_salesperson_holding_report_list" model="ir.ui.view">
+        <field name="name">unitized.salesperson.holding.report.list</field>
+        <field name="model">unitized.salesperson.holding.report</field>
+        <field name="arch" type="xml">
+            <list string="Staff Holding" create="false" edit="false" delete="false">
+                <field name="assigned_salesman_location_id"/>
+                <field name="supervisor_id"/>
+                <field name="product_id"/>
+                <field name="serial_no"/>
+                <field name="imei1"/>
+                <field name="imei2"/>
+                <field name="product_condition"/>
+                <field name="categ_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_unitized_salesperson_holding_report" model="ir.actions.act_window">
+        <field name="name">Staff Holding</field>
+        <field name="res_model">unitized.salesperson.holding.report</field>
+        <field name="view_mode">list</field>
+        <!-- Avoid explicit search view (some builds validate search views strictly for SQL views) -->
+        <field name="context">{'group_by':'assigned_salesman_location_id'}</field>
+    </record>
+
+    <menuitem id="menu_unitized_salesperson_holding_report"
+              name="Staff Holding"
+              parent="menu_unitized_new_reports"
+              action="action_unitized_salesperson_holding_report"
+              sequence="65"/>
+</odoo>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="location_merchants_customers" model="stock.location">
+        <field name="name">Merchants</field>
+        <field name="usage">customer</field>
+        <field name="location_id" ref="stock.stock_location_customers"/>
+    </record>
+</odoo>

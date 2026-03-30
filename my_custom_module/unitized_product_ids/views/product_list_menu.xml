@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Dedicated List-only Products menu to ensure consistent export defaults -->
+    <record id="action_unitized_product_template_list" model="ir.actions.act_window">
+        <field name="name">Products (List)</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Open Products in list view to export Category, Product Name, Serial, IMEI1, IMEI2.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_unitized_product_template_list"
+              name="Products (List)"
+              parent="stock.menu_stock_root"
+              action="action_unitized_product_template_list"
+              sequence="12"/>
+
+</odoo>

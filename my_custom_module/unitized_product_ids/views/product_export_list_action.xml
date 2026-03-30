@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Safe export-oriented Products list:
+        - Opens directly in List view (no Kanban)
+        - Shows ONLY the required columns by default
+        - Does NOT modify core product views/actions
+    -->
+
+    <record id="view_product_template_list_unitized_export" model="ir.ui.view">
+        <field name="name">product.template.list.unitized.export</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <list string="Products">
+                <field name="categ_id" string="Category" optional="show"/>
+                <field name="name" string="Product Name" optional="show"/>
+                <field name="serial_no" string="Serial Number" optional="show"/>
+                <field name="imei1" string="IMEI 1" optional="show"/>
+                <field name="imei2" string="IMEI 2" optional="show"/>
+                <field name="product_condition" string="Product Condition" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_unitized_products_list" model="ir.actions.act_window">
+        <field name="name">Products</field>
+        <field name="res_model">product.template</field>
+        <!-- Use 'list' for Odoo 17+; also works as list-first in later versions -->
+        <field name="view_mode">list,form</field>
+        <field name="views" eval="[(ref('unitized_product_ids.view_product_template_list_unitized_export'), 'list'), (False, 'form')]"/>
+        <field name="context">{}</field>
+    </record>
+
+    <!-- Dedicated menu entry to guarantee List as default (avoids browser 'last-view' Kanban behavior) -->
+    <menuitem id="menu_unitized_products_list" name="Products" parent="stock.menu_stock_root" action="action_unitized_products_list" sequence="12"/>
+
+</odoo>

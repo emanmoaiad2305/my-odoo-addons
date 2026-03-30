@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stock_merchant_user,access.stock.merchant.user,model_stock_merchant,base.group_user,1,1,1,1
+access_unitized_stock_movement_report_user,access.unitized.stock.movement.report.user,model_unitized_stock_movement_report,base.group_user,1,0,0,0
+access_unitized_salesperson_holding_report,access_unitized_salesperson_holding_report,model_unitized_salesperson_holding_report,stock.group_stock_user,1,0,0,0
+access_unitized_wh_stock_summary_report,access_unitized_wh_stock_summary_report,model_unitized_wh_stock_summary_report,stock.group_stock_user,1,0,0,0
+access_stock_supervisor_user,access.stock.supervisor.user,model_stock_supervisor,stock.group_stock_user,1,1,1,1

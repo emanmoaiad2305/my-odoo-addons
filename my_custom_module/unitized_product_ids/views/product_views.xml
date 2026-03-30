@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Product Template: show Serial/IMEI/Condition fields on template form -->
+    <record id="product_template_form_inherit_serial_imei" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.serial.imei</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet//h1" position="after">
+                <group>
+                    <field name="categ_id" required="1"/>
+                    <field name="serial_no" required="1"/>
+                    <field name="imei1" />
+                    <field name="imei2" />
+                    <field name="product_condition" required="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Products LIST: force default visible columns to: Product Name, Category, Serial, IMEI1, IMEI2, Product Condition
+         Safe: replace the list/tree root for both <tree> and <list> parents; no list_price/standard_price anchors. -->
+    <record id="product_template_tree_unitized_export" model="ir.ui.view">
+        <field name="name">product.template.list.unitized.export</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//*[self::tree or self::list]" position="replace">
+                <list string="Products">
+                    <field name="name" string="Product Name"/>
+                    <field name="categ_id" string="Category"/>
+                    <field name="serial_no" string="Serial Number"/>
+                    <field name="imei1" string="IMEI1"/>
+                    <field name="imei2" string="IMEI2"/>
+                    <field name="product_condition" string="Product Condition"/>
+                </list>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

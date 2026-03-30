@@ -1,0 +1,18 @@
+<odoo>
+    <record id="unitized_product_add_tracking_on_inventory_tab" model="ir.ui.view">
+        <field name="name">product.template.form.add.tracking.unitized</field>
+        <field name="model">product.template</field>
+
+        <!-- Most compatible base view across Odoo versions -->
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+
+        <field name="arch" type="xml">
+            <!-- Insert Tracking inside the Inventory tab (it already exists in your UI) -->
+            <xpath expr="//page[@name='inventory']" position="inside">
+                <group string="Traceability" name="unitized_traceability">
+                    <field name="tracking"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
